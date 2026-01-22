@@ -1,0 +1,216 @@
+/* =====================
+   RESET + BASE
+===================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+    color: #020617;
+    min-height: 100vh;
+}
+
+/* =====================
+   DARK MODE
+===================== */
+body.dark {
+    background: linear-gradient(135deg, #020617, #0f172a);
+    color: #f8fafc;
+}
+
+/* =====================
+   TITRES
+===================== */
+h1 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    margin: 20px 0 10px;
+    color: #0284c7;
+}
+
+body.dark h2 {
+    color: #38bdf8;
+}
+
+/* =====================
+   LIENS & BOUTONS
+===================== */
+a, button {
+    background: #0284c7;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+a:hover, button:hover {
+    background: #0369a1;
+    transform: translateY(-2px);
+}
+
+button.danger, a.danger {
+    background: #dc2626;
+}
+
+/* =====================
+   SIDEBAR
+===================== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100vh;
+    background: linear-gradient(180deg, #0284c7, #0ea5e9);
+    padding: 20px;
+    color: white;
+    box-shadow: 5px 0 20px rgba(0,0,0,.15);
+}
+
+.sidebar h2 {
+    color: white;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    display: block;
+    margin-bottom: 12px;
+    background: rgba(255,255,255,.15);
+}
+
+.sidebar a:hover {
+    background: rgba(255,255,255,.3);
+}
+
+/* =====================
+   MAIN CONTENT
+===================== */
+.main {
+    margin-left: 260px;
+    padding: 30px;
+}
+
+/* =====================
+   FORMULAIRES
+===================== */
+form {
+    max-width: 650px;
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 20px 40px rgba(0,0,0,.1);
+    animation: fadeIn 0.6s ease;
+}
+
+body.dark form {
+    background: #020617;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    border: 1px solid #cbd5f5;
+    background: #f8fafc;
+}
+
+body.dark input,
+body.dark textarea,
+body.dark select {
+    background: #020617;
+    color: white;
+    border-color: #334155;
+}
+
+/* =====================
+   TABLES
+===================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 20px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,.1);
+}
+
+th {
+    background: #0284c7;
+    color: white;
+    padding: 12px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+tr:hover {
+    background: #e0f2fe;
+}
+
+body.dark table {
+    background: #020617;
+}
+
+/* =====================
+   LOGIN PAGE
+===================== */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-box {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 360px;
+    box-shadow: 0 25px 50px rgba(0,0,0,.25);
+    animation: slideUp 0.7s ease;
+}
+
+body.dark .login-box {
+    background: #020617;
+}
+
+/* =====================
+   ANIMATIONS
+===================== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(60px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =====================
+   MOBILE
+===================== */
+@media (max-width: 900px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    .main {
+        margin-left: 0;
+    }
+}

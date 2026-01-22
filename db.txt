@@ -1,0 +1,60 @@
+-- USERS
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(100),
+    email VARCHAR(100) UNIQUE,
+    password VARCHAR(255),
+    role ENUM('admin','secretaire','medecin') NOT NULL
+);
+
+-- PATIENTS
+CREATE TABLE patients (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(100),
+    prenom VARCHAR(100),
+    sexe ENUM('H','F'),
+    date_naissance DATE,
+    telephone VARCHAR(20),
+    adresse TEXT,
+    groupe_sanguin VARCHAR(5)
+);
+
+-- MEDECINS
+CREATE TABLE medecins (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(100),
+    prenom VARCHAR(100),
+    specialite VARCHAR(100)
+);
+
+-- RENDEZ-VOUS
+CREATE TABLE rendez_vous (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    patient_id INT,
+    medecin_id INT,
+    date_rdv DATETIME,
+    status ENUM('attente','confirme','annule','termine') DEFAULT 'attente',
+    FOREIGN KEY (patient_id) REFERENCES patients(id),
+    FOREIGN KEY (medecin_id) REFERENCES medecins(id)
+);
+
+-- CONSULTATIONS
+CREATE TABLE consultations (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    rendez_vous_id INT,
+    symptomes TEXT,
+    diagnostic TEXT,
+    traitement TEXT,
+    date_consultation DATETIME,
+    FOREIGN KEY (rendez_vous_id) REFERENCES rendez_vous(id)
+);
+
+-- FACTURES
+CREATE TABLE factures (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    consultation_id INT,
+    montant DECIMAL(10,2),
+    statut ENUM('paye','non_paye'),
+    date_facture DATE,
+    FOREIGN KEY (consultation_id) REFERENCES consultations(id)
+);
