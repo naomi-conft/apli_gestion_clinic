@@ -1,26 +1,34 @@
 <?php
+ob_start();
 session_start();
-require_once '../classes/Consultation.php';
 
 if (!isset($_SESSION['user']) || $_SESSION['user']['role'] !== 'medecin') {
     header('Location: ../views/auth/login.php');
     exit;
 }
 
-if (isset($_POST['submit'])) {
+require_once '../classes/Consultation.php';
+
+if (isset($_POST['add_consultation'])) {
+
     $consultation = new Consultation();
+    $rendezVousId = $_POST['rendez_vous_id'];
 
-    $data = [
-        'rendez_vous_id' => $_POST['rendez_vous_id'],
-        'symptomes' => $_POST['symptomes'],
-        'diagnostic' => $_POST['diagnostic'],
-        'traitement' => $_POST['traitement']
-    ];
+    if ($consultation->existsForRdv($rendezVousId)) {
+        die("Ce rendez-vous a déjà été traité.");
+    }
 
-    $consultation->add($data);
-    $consultation->terminerRendezVous($_POST['rendez_vous_id']);
+    $consultationId = $consultation->add([
+        'rendez_vous_id' => $rendezVousId,
+        'symptomes'      => $_POST['symptomes'],
+        'diagnostic'     => $_POST['diagnostic'],
+        'traitement'     => $_POST['traitement']
+    ]);
 
-    header('Location: ../views/dashboard_medecin.php');
+    $consultation->terminer($rendezVousId);
+
+    header("Location: /CLINOVA/views/ordonnances/add.php?consultation_id=".$consultationId);
     exit;
 }
-?>
+
+ob_end_flush();

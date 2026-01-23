@@ -24,31 +24,22 @@ class Consultation {
     /* ============================
        CREATE CONSULTATION
     ============================ */
-    public function add($data)
-    {
-        // sécurité : pas de double consultation
-        if ($this->existsForRdv($data['rendez_vous_id'])) {
-            return false;
-        }
+    public function add($data) {
+    $sql = "INSERT INTO consultations 
+        (rendez_vous_id, symptomes, diagnostic, traitement, date_consultation)
+        VALUES (?, ?, ?, ?, NOW())";
 
-        $stmt = $this->db->prepare("
-            INSERT INTO consultations 
-            (rendez_vous_id, symptomes, diagnostic, traitement, date_consultation)
-            VALUES (?, ?, ?, ?, NOW())
-        ");
+    $stmt = $this->db->prepare($sql);
+    $stmt->execute([
+        $data['rendez_vous_id'],
+        $data['symptomes'],
+        $data['diagnostic'],
+        $data['traitement']
+    ]);
 
-        $stmt->execute([
-            $data['rendez_vous_id'],
-            $data['symptomes'],
-            $data['diagnostic'],
-            $data['traitement']
-        ]);
+    return $this->db->lastInsertId();
+}
 
-        // marquer le RDV comme terminé
-        $this->terminerRendezVous($data['rendez_vous_id']);
-
-        return true;
-    }
 
     /* ============================
        READ

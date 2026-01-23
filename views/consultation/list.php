@@ -14,7 +14,7 @@ $consultations = $consultation->getAll();
 
         <h2>Consultations</h2>
 
-        <a href="add.php">➕ Nouvelle consultation</a>
+        <a href="add.php"> Liste des consultations</a>
 
         <table border="1">
         <tr>

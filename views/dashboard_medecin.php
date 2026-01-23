@@ -114,7 +114,7 @@ $consultationList = $consultations->fetchAll();
             <td><?= $rdv['nom'].' '.$rdv['prenom'] ?></td>
             <td>
                 <?php if ($rdv['status'] !== 'termine'): ?>
-                    <a href="consultations/add.php?rendez_vous_id=<?= $rdv['id'] ?>">
+                    <a href="/CLINOVA/views/consultation/add.php?rendez_vous_id=<?= $rdv['id'] ?>">
                         Faire consultation
                     </a>
                 <?php else: ?>
