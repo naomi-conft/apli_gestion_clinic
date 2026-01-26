@@ -7,6 +7,7 @@ if (!isset($_SESSION['user']) || $_SESSION['user']['role'] !== 'admin') {
 }
 
 require_once '../classes/Database.php';
+require_once 'partials/header.php';
 $pdo = Database::getInstance();
 
 /* ======================
@@ -55,20 +56,203 @@ $recentPaiements = $pdo->query("
 <head>
     <title>Dashboard Admin</title>
     <style>
-        body { font-family: Arial; margin: 20px; }
-        .cards { display: flex; gap: 15px; flex-wrap: wrap; }
-        .card {
-            background: #f5f5f5;
-            padding: 15px;
-            width: 200px;
-            border-radius: 8px;
-            text-align: center;
-        }
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { border: 1px solid #ccc; padding: 8px; }
-        th { background: #eee; }
-        a { text-decoration: none; color: white; background: #007BFF; padding: 6px 10px; border-radius: 4px; }
-    </style>
+/* =====================
+   RESET + BASE
+===================== */
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI','Roboto',sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg,#f0faff,#fff9d9);
+    color:#111827;
+    min-height:100vh;
+    padding:20px;
+    transition: all 0.3s ease;
+}
+
+body.dark {
+    background: linear-gradient(135deg,#1f2937,#111827);
+    color:#f8fafc;
+}
+
+/* =====================
+   TITRES
+===================== */
+h1,h2,h3,h4 { font-weight:600; margin-bottom:15px; }
+h1 { font-size:32px; color:#111827; }
+body.dark h1 { color:#f8fafc; }
+h2 { font-size:26px; color:#3b82f6; margin-top:20px;}
+body.dark h2 { color:#60a5fa; }
+
+/* =====================
+   BOUTONS & LIENS
+===================== */
+a, button {
+    display:inline-block;
+    font-weight:600;
+    padding:10px 16px;
+    border-radius:8px;
+    border:none;
+    cursor:pointer;
+    background: linear-gradient(135deg, #3d8ef0, #a79a63);
+    color:white;
+    text-decoration:none;
+    transition: all 0.3s ease;
+}
+
+a:hover, button:hover {
+    transform: translateY(-1px) scale(1.02);
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+button.danger, a.danger {
+    background: linear-gradient(135deg, #ef4444, #f87171);
+}
+
+button.danger:hover, a.danger:hover {
+    background: linear-gradient(135deg, #dc2626, #f87171);
+}
+
+/* =====================
+   CARTES DE STATS
+===================== */
+.cards {
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    margin-top:20px;
+    justify-content:flex-start;
+}
+
+.card {
+    background-color:white;
+    flex:1 1 200px;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    text-align:center;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform:translateY(-2px);
+    box-shadow:0 6px 16px rgba(0,0,0,0.15);
+}
+
+body.dark .card {
+    background-color:#1f2937;
+    color:#f8fafc;
+}
+
+/* =====================
+   TABLES
+===================== */
+table {
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+    background-color:white;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 4px 12px rgba(0,0,0,0.05);
+}
+
+body.dark table { background-color:#1f2937; }
+
+th, td {
+    padding:12px;
+    border-bottom:1px solid #e5e7eb;
+}
+
+body.dark th, body.dark td { border-color:#374151; }
+
+th {
+    background-color:#3b82f6;
+    color:white;
+    text-align:left;
+}
+
+tr:hover {
+    background-color:#e0f2fe;
+}
+
+body.dark tr:hover {
+    background-color:#374151;
+}
+
+/* =====================
+   LISTES ET ACTIONS RAPIDES
+===================== */
+ul { list-style:none; margin-top:10px; }
+ul li { margin-bottom:10px; }
+
+/* =====================
+   FORMULAIRES
+===================== */
+form {
+    background: rgba(255,255,255,0.85);
+    padding:40px 35px;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.15);
+    width:100%;
+    max-width:450px;
+    text-align:center;
+    margin:30px auto;
+    backdrop-filter: blur(10px);
+}
+
+body.dark form {
+    background: rgba(31,41,55,0.85);
+}
+
+input, select, textarea {
+    width:100%;
+    padding:14px;
+    margin-bottom:20px;
+    border-radius:12px;
+    border:1px solid #cbd5e1;
+    font-size:16px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline:none;
+    border-color:#0284c7;
+    box-shadow:0 0 10px rgba(2,132,199,0.4);
+}
+
+body.dark input, body.dark select, body.dark textarea {
+    background: rgba(255,255,255,0.1);
+    color:#f8fafc;
+    border-color:#475569;
+}
+
+/* =====================
+   MESSAGES D'ERREUR
+===================== */
+.error-message {
+    margin-top:15px;
+    color:#dc2626;
+    font-weight:600;
+}
+
+body.dark .error-message {
+    color:#f87171;
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media(max-width:900px){
+    .cards{justify-content:center; flex-direction:column;}
+    table { width:100%; }
+    form { padding:30px 20px; }
+}
+</style>
+
 </head>
 <body>
 

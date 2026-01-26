@@ -1,5 +1,7 @@
 <?php
 require_once '../../classes/Consultation.php';
+require_once '../partials/header.php';
+
 $consultation = new Consultation();
 $consultations = $consultation->getAll();
 ?>

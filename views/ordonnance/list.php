@@ -7,10 +7,13 @@ if (!isset($_SESSION['user']) || $_SESSION['user']['role'] !== 'medecin') {
 }
 
 require_once '../../classes/Ordonnance.php';
+require_once '../../classes/Medecin.php';
+require_once '../partials/header.php';
 
 $ordonnance = new Ordonnance();
-$medecinId = $_SESSION['user']['id'];
-
+$medecin = new Medecin();
+$userId = $_SESSION['user']['id'];
+$medecinId = $medecin->getMedecinIdByUserId($userId);
 $ordonnances = $ordonnance->getAllByMedecin($medecinId);
 ?>
 

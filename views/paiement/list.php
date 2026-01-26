@@ -1,5 +1,6 @@
 <?php
 require_once '../../classes/Paiement.php';
+require_once '../partials/header.php';
 $paiement = new Paiement();
 $paiements = $paiement->getAll();
 ?>
@@ -23,7 +24,7 @@ $paiements = $paiement->getAll();
 
             <?php foreach ($paiements as $p): ?>
                 <tr>
-                    <td><?= $p['id_facture'] ?></td>
+                    <td><?= $p['facture_id'] ?></td>
                     <td><?= $p['montant_paye'] ?></td>
                     <td><?= $p['mode_paiement'] ?></td>
                     <td><?= $p['date_paiement'] ?></td>

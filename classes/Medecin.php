@@ -101,4 +101,13 @@ class Medecin {
         $stmtDel = $this->db->prepare("DELETE FROM users WHERE id = ?");
         return $stmtDel->execute([$userId]);
     }
+
+    public function getMedecinIdByUserId($userId)
+    {
+        $stmt = $this->db->prepare("
+            SELECT id FROM medecins WHERE user_id = ?
+        ");
+        $stmt->execute([$userId]);
+        return $stmt->fetchColumn();
+    }
 }

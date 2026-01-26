@@ -43,23 +43,23 @@ class Ordonnance
     /* =========================
        AJOUT ORDONNANCE
     ========================= */
-    public function add($data)
-    {
-        if ($this->existsForConsultation($data['consultation_id'])) {
-            return false;
-        }
-
-        $stmt = $this->db->prepare("
-            INSERT INTO ordonnances (consultation_id, medicaments, recommandations)
-            VALUES (?, ?, ?)
-        ");
-
-        return $stmt->execute([
-            $data['consultation_id'],
-            $data['medicaments'],
-            $data['recommandations']
-        ]);
+    public function add($data){
+    if ($this->existsForConsultation($data['consultation_id'])) {
+        return false;
     }
+
+    $stmt = $this->db->prepare("
+        INSERT INTO ordonnances (consultation_id, medicaments, recommandations)
+        VALUES (?, ?, ?)
+    ");
+
+    return $stmt->execute([
+        $data['consultation_id'],
+        $data['medicaments'] ?? '',          
+        $data['recommandations'] ?? ''       
+    ]);
+    }
+
 
     /* =========================
        LISTE ORDONNANCES PAR MÉDECIN

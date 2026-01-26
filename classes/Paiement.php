@@ -12,7 +12,7 @@ class Paiement
 
     public function add($facture_id, $montant, $mode)
     {
-        $sql = "INSERT INTO paiement (id_facture, montant_paye, mode_paiement, date_paiement)
+        $sql = "INSERT INTO paiements (facture_id, montant_paye, mode_paiement, date_paiement)
                 VALUES (?, ?, ?, CURDATE())";
         $stmt = $this->db->prepare($sql);
         $stmt->execute([$facture_id, $montant, $mode]);
@@ -23,7 +23,7 @@ class Paiement
 
     public function getAll()
     {
-        return $this->db->query("SELECT * FROM paiement")
+        return $this->db->query("SELECT * FROM paiements")
                         ->fetchAll(PDO::FETCH_ASSOC);
     }
 }

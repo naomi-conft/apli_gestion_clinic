@@ -6,21 +6,16 @@ if (!isset($_SESSION['user']) || $_SESSION['user']['role'] !== 'secretaire') {
 }
 
 require_once '../classes/Database.php';
+require_once 'partials/header.php';
 $pdo = Database::getInstance();
 
 // STATISTIQUES
 $totalPatients = $pdo->query("SELECT COUNT(*) FROM patients")->fetchColumn();
 $totalMedecins = $pdo->query("SELECT COUNT(*) FROM medecins")->fetchColumn();
 
-$rdvAujourdhui = $pdo->query("
-    SELECT COUNT(*) FROM rendez_vous 
-    WHERE DATE(date_rdv) = CURDATE()
-")->fetchColumn();
+$rdvAujourdhui = $pdo->query("SELECT COUNT(*) FROM rendez_vous WHERE DATE(date_rdv) = CURDATE()")->fetchColumn();
 
-$facturesNonPayees = $pdo->query("
-    SELECT COUNT(*) FROM factures 
-    WHERE statut = 'non_paye'
-")->fetchColumn();
+$facturesNonPayees = $pdo->query("SELECT COUNT(*) FROM factures WHERE statut = 'non_paye'")->fetchColumn();
 
 // RDV DU JOUR
 $rdvs = $pdo->query("
@@ -51,19 +46,79 @@ $factures = $pdo->query("
 <head>
     <title>Dashboard Secrétaire - Clinova</title>
     <style>
-        body { font-family: Arial; margin: 20px; }
-        .cards { display: flex; gap: 15px; flex-wrap: wrap; }
-        .card {
-            background: #f5f5f5;
-            padding: 15px;
-            width: 200px;
-            border-radius: 8px;
-            text-align: center;
+        /* =====================
+           RESET + BASE
+        ====================== */
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI','Roboto',sans-serif; }
+        body { background: linear-gradient(135deg,#f0f4f8,#d9e2ec); color:#1f2937; padding:20px; min-height:100vh; }
+
+        body.dark { background: linear-gradient(135deg,#1f2937,#111827); color:#f8fafc; }
+
+        h1,h2,h3,h4 { font-weight:600; margin-bottom:15px; }
+        h1 { font-size:32px; color:#111827; }
+        body.dark h1 { color:#f8fafc; }
+        h2 { font-size:26px; color:#3b82f6; margin-top:20px;}
+        body.dark h2 { color:#60a5fa; }
+
+        /* =====================
+           LIENS & BOUTONS
+        ====================== */
+        a, button {
+            display:inline-block; font-weight:600; padding:10px 16px; border-radius:8px; border:none;
+            cursor:pointer; background-color:#3b82f6; color:white; text-decoration:none; transition:all 0.3s ease;
         }
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { border: 1px solid #ccc; padding: 8px; }
-        th { background: #eee; }
-        a { text-decoration: none; color: white; background: #007BFF; padding: 6px 10px; border-radius: 4px; }
+        a:hover, button:hover { background-color:#2563eb; transform:translateY(-1px); }
+        button.danger, a.danger { background-color:#ef4444; }
+        button.danger:hover, a.danger:hover { background-color:#dc2626; }
+
+        /* =====================
+           CARDS
+        ====================== */
+        .cards { display:flex; flex-wrap:wrap; gap:20px; margin-top:20px; justify-content:flex-start; }
+        .card {
+            background-color:white; padding:20px; flex:1 1 200px; border-radius:12px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.1); text-align:center; transition:all 0.3s ease;
+        }
+        .card:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,0.15); }
+        body.dark .card { background-color:#1f2937; color:#f8fafc; }
+
+        /* =====================
+           TABLES
+        ====================== */
+        table {
+            width:100%; border-collapse:collapse; margin-top:20px;
+            background-color:white; border-radius:8px; overflow:hidden;
+            box-shadow:0 4px 12px rgba(0,0,0,0.05);
+        }
+        body.dark table { background-color:#1f2937; }
+        th, td { padding:12px; border-bottom:1px solid #e5e7eb; }
+        body.dark th, body.dark td { border-color:#374151; }
+        th { background-color:#3b82f6; color:white; text-align:left; }
+        tr:hover { background-color:#e0f2fe; }
+        body.dark tr:hover { background-color:#374151; }
+
+        /* =====================
+           FORMULAIRES CENTRÉS
+        ====================== */
+        form { width:400px; max-width:90%; padding:30px; border-radius:12px; background-color:white;
+               box-shadow:0 4px 12px rgba(0,0,0,0.1); position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);}
+        body.dark form { background-color:#1f2937; color:#f8fafc; }
+        input, textarea, select { width:100%; padding:12px; margin-bottom:12px; border-radius:6px; border:1px solid #cbd5e1; }
+        body.dark input, body.dark textarea, body.dark select { background-color:#111827; border-color:#374151; color:#f8fafc; }
+
+        /* =====================
+           LISTES
+        ====================== */
+        ul { list-style:none; margin-top:10px; }
+        ul li { margin-bottom:10px; }
+
+        /* =====================
+           RESPONSIVE
+        ====================== */
+        @media(max-width:900px){
+            .cards{justify-content:center; flex-direction:column;}
+            table, form { width:90%; }
+        }
     </style>
 </head>
 <body>
@@ -74,17 +129,17 @@ $factures = $pdo->query("
 <hr>
 
 <h2>📊 Résumé</h2>
-<ul>
-    <li>👤 Patients : <?= $totalPatients ?></li>
-    <li>👨‍⚕️ Médecins : <?= $totalMedecins ?></li>
-    <li>📅 RDV aujourd’hui : <?= $rdvAujourdhui ?></li>
-    <li>💵 Factures non payées : <?= $facturesNonPayees ?></li>
-</ul>
+<div class="cards">
+    <div class="card">👤 Patients<br><strong><?= $totalPatients ?></strong></div>
+    <div class="card">👨‍⚕️ Médecins<br><strong><?= $totalMedecins ?></strong></div>
+    <div class="card">📅 RDV aujourd’hui<br><strong><?= $rdvAujourdhui ?></strong></div>
+    <div class="card">💵 Factures non payées<br><strong><?= $facturesNonPayees ?></strong></div>
+</div>
 
 <hr>
 
 <h2>📅 Rendez-vous du jour</h2>
-<table border="1" cellpadding="5">
+<table>
     <tr>
         <th>Heure</th>
         <th>Patient</th>
@@ -104,7 +159,7 @@ $factures = $pdo->query("
 <hr>
 
 <h2>💵 Factures non payées</h2>
-<table border="1" cellpadding="5">
+<table>
     <tr>
         <th>Patient</th>
         <th>Montant</th>
@@ -116,9 +171,7 @@ $factures = $pdo->query("
             <td><?= $f['nom'].' '.$f['prenom'] ?></td>
             <td><?= $f['montant'] ?></td>
             <td><?= $f['date_facture'] ?></td>
-            <td>
-                <a href="paiement/add.php?facture_id=<?= $f['id'] ?>">Encaisser</a>
-            </td>
+            <td><a href="paiement/add.php?facture_id=<?= $f['id'] ?>">Encaisser</a></td>
         </tr>
     <?php endforeach; ?>
 </table>

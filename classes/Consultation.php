@@ -70,7 +70,7 @@ class Consultation {
     /* ============================
        TERMINER RDV
     ============================ */
-    private function terminerRendezVous($rendez_vous_id)
+    public function terminer($rendez_vous_id)
     {
         $stmt = $this->db->prepare("
             UPDATE rendez_vous SET status = 'termine' WHERE id = ?

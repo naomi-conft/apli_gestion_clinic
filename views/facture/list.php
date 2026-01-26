@@ -1,5 +1,6 @@
 <?php
 require_once '../../classes/Facture.php';
+require_once '../partials/header.php';
 $facture = new Facture();
 $factures = $facture->getAll();
 ?>

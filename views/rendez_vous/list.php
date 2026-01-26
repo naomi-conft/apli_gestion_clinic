@@ -1,5 +1,6 @@
 <?php
 require_once '../../classes/RendezVous.php';
+require_once '../partials/header.php';
 $rdv = new RendezVous();
 $rendezVous = $rdv->getAll();
 ?>

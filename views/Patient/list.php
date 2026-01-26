@@ -1,5 +1,6 @@
 <?php
 require_once '../../classes/Patient.php';
+require_once '../partials/header.php';
 $patient = new Patient();
 if (isset($_GET['search'])) {
     $patients = $patient->search($_GET['search']);

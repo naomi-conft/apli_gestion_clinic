@@ -1,5 +1,6 @@
 <?php
 require_once '../../classes/Medecin.php';
+require_once '../partials/header.php';
 $m = new Medecin();
 $medecins = $m->getAll();
 ?>

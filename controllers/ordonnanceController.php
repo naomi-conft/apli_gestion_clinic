@@ -20,11 +20,14 @@ if (isset($_POST['add_ordonnance'])) {
     }
 
     $success = $ordonnance->add($_POST);
+    if ($success) {
+        die('L\'ordonnance a été ajoutée avec succès');
+    }
 
     if (!$success) {
         die('⚠️ Une ordonnance existe déjà pour cette consultation');
     }
 
-    header('Location: ../views/ordonnances/list.php');
+    header('Location: ../views/ordonnance/list.php');
     exit;
 }
