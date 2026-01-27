@@ -4,12 +4,12 @@ $hasPrevious = !empty($_SERVER['HTTP_REFERER']);
 ?>
 
 <?php if ($hasPrevious): ?>
-    <a href="<?= htmlspecialchars($_SERVER['HTTP_REFERER']) ?>" class="btn-retour">⬅ Retour</a>
+    <a href="<?= htmlspecialchars($_SERVER['HTTP_REFERER']) ?>" class="btn-retour">⬅</a>
 <?php endif; ?>
 
 <style>
 .btn-retour {
-    position: fixed;        /* Fixe le bouton sur la page */
+    position: fixed;       /* Position fixe */
     top: 20px;              /* Distance du haut */
     left: 20px;             /* Distance de la gauche */
     z-index: 9999;          /* Pour être au-dessus des autres éléments */

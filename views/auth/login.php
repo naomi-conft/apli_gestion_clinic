@@ -1,143 +1,175 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
-    <title>Connexion - Clinique</title>
-    <style>
-        /* =====================
-           RESET + BASE
-        ====================== */
-        * {
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-            font-family:'Segoe UI','Roboto',sans-serif;
-        }
+<meta charset="UTF-8">
+<title>Connexion - Clinique</title>
+<style>
+/* =====================
+   RESET + BASE
+===================== */
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI','Roboto',sans-serif;
+    transition: all 0.25s ease-in-out;
+}
 
-        body {
-            background: linear-gradient(135deg, #cce7ff, #fff9d9);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color:#111827;
-        }
+body {
+    background: linear-gradient(135deg, #cce7ff, #fff9d9);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color:#1e293b;
+    overflow: hidden;
+}
 
-        body.dark {
-            background: linear-gradient(135deg, #1f2937, #111827);
-            color:#f8fafc;
-        }
+/* Dark mode */
+body.dark {
+    background: linear-gradient(135deg, #1f2937, #111827);
+    color:#f8fafc;
+}
 
-        /* =====================
-           CONTAINER FORMULAIRE
-        ====================== */
-        form {
-            background: linear-gradient(135deg, #60a5fa, #fcd34d);
-            padding: 40px 35px;
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-            width: 100%;
-            max-width: 400px;
-            text-align: center;
-            backdrop-filter: blur(10px);
-            animation: slideUp 0.6s ease;
-        }
+/* =====================
+   FORMULAIRE
+===================== */
+form {
+    background: linear-gradient(135deg,#60a5fa,#fcd34d);
+    padding: 45px 40px;
+    border-radius: 25px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    backdrop-filter: blur(12px);
+    position: relative;
+    animation: slideUp 0.6s ease;
+}
 
-        body.dark form {
-            background: rgba(31,41,55,0.85);
-        }
+body.dark form {
+    background: rgba(31,41,55,0.85);
+}
 
-        h2 {
-            font-size: 28px;
-            margin-bottom: 30px;
-            color: #0284c7;
-        }
+/* =====================
+   TITRE
+===================== */
+h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+    font-weight:700;
+    color: #0284c7;
+}
 
-        body.dark h2 {
-            color: #60a5fa;
-        }
+body.dark h2 {
+    color: #60a5fa;
+}
 
-        /* =====================
-           INPUTS
-        ====================== */
-        input {
-            width: 100%;
-            padding: 14px;
-            margin-bottom: 20px;
-            border-radius: 12px;
-            border: 1px solid #cbd5e1;
-            font-size: 16px;
-            transition: all 0.3s ease;
-        }
+/* =====================
+   INPUTS
+===================== */
+input {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 22px;
+    border-radius: 14px;
+    border: 1px solid #cbd5e1;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
 
-        input:focus {
-            outline: none;
-            border-color: #0284c7;
-            box-shadow: 0 0 10px rgba(2,132,199,0.4);
-        }
+input:focus {
+    outline: none;
+    border-color: #0284c7;
+    box-shadow: 0 0 12px rgba(2,132,199,0.5);
+}
 
-        body.dark input {
-            background: rgba(255,255,255,0.1);
-            color: #f8fafc;
-            border-color: #475569;
-        }
+body.dark input {
+    background: rgba(255,255,255,0.1);
+    color: #f8fafc;
+    border-color: #475569;
+}
 
-        /* =====================
-           BOUTON
-        ====================== */
-        button {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 12px;
-            background: #1178f5;
-            color: white;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
+/* =====================
+   BOUTON PREMIUM
+===================== */
+button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg,#3b82f6,#06b6d4);
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.3s ease;
+}
 
-        button:hover {
-            transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-        }
+button::before {
+    content:'';
+    position:absolute;
+    top:0; left:-100%;
+    width:100%; height:100%;
+    background: rgba(255,255,255,0.2);
+    transform: skewX(-20deg);
+    transition: all 0.5s;
+}
 
-        /* =====================
-           MESSAGE ERREUR
-        ====================== */
-        .error-message {
-            margin-top: 15px;
-            color: #dc2626;
-            font-weight: 600;
-        }
+button:hover::before {
+    left:100%;
+}
 
-        body.dark .error-message {
-            color: #f87171;
-        }
+button:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
 
-        /* =====================
-           ANIMATION
-        ====================== */
-        @keyframes slideUp {
-            from { opacity:0; transform: translateY(60px); }
-            to { opacity:1; transform: translateY(0); }
-        }
+/* =====================
+   MESSAGE ERREUR
+===================== */
+.error-message {
+    margin-top: 18px;
+    color: #dc2626;
+    font-weight: 600;
+    font-size: 15px;
+    animation: fadeIn 0.5s ease;
+}
 
-        /* =====================
-           RESPONSIVE
-        ====================== */
-        @media(max-width:480px){
-            form { padding:30px 20px; }
-            h2 { font-size:24px; }
-        }
-    </style>
+body.dark .error-message {
+    color: #f87171;
+}
+
+/* =====================
+   ANIMATIONS
+===================== */
+@keyframes slideUp {
+    from { opacity:0; transform: translateY(80px); }
+    to { opacity:1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity:0; }
+    to { opacity:1; }
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media(max-width:480px){
+    form { padding:35px 25px; }
+    h2 { font-size:26px; }
+    input { padding:14px; font-size:15px; }
+    button { padding:14px; font-size:16px; }
+}
+</style>
 </head>
 <body>
 
 <form method="POST" action="../../controllers/authController.php">
-    <h2>Connexion</h2>
+    <h2>🔒 Connexion</h2>
     <input type="email" name="email" placeholder="Email" required>
     <input type="password" name="password" placeholder="Mot de passe" required>
     <button type="submit" name="login">Se connecter</button>

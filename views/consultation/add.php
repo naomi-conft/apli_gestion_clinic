@@ -36,147 +36,198 @@ $rendezVous = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <title>Nouvelle consultation</title>
-    <style>
-        /* =====================
-           RESET + BASE
-        ====================== */
-        * {
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-            font-family:'Segoe UI','Roboto',sans-serif;
-        }
+<meta charset="UTF-8">
+<title>Nouvelle consultation</title>
+<style>
+/* =====================
+   RESET + BASE
+===================== */
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI','Roboto',sans-serif;
+    transition: all 0.25s ease-in-out;
+}
 
-        body {
-            background: linear-gradient(135deg, #cce7ff, #fff9d9);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color:#111827;
-        }
+body {
+    background: linear-gradient(135deg, #cce7ff, #fff9d9);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color:#1e293b;
+    overflow: hidden;
+}
 
-        body.dark {
-            background: linear-gradient(135deg, #1f2937, #111827);
-            color:#f8fafc;
-        }
+/* Dark mode */
+body.dark {
+    background: linear-gradient(135deg, #1f2937, #111827);
+    color:#f8fafc;
+}
 
-        /* =====================
-           CONTAINER FORMULAIRE
-        ====================== */
-        form {
-            background: linear-gradient(135deg, #60a5fa, #fcd34d);
-            padding: 40px 35px;
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-            width: 100%;
-            max-width: 400px;
-            text-align: center;
-            backdrop-filter: blur(10px);
-            animation: slideUp 0.6s ease;
-        }
+/* =====================
+   FORMULAIRE
+===================== */
+form {
+    background: linear-gradient(135deg,#60a5fa,#fcd34d);
+    padding: 45px 40px;
+    border-radius: 25px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+    backdrop-filter: blur(12px);
+    position: relative;
+    animation: slideUp 0.6s ease;
+}
 
-        body.dark form {
-            background: rgba(31,41,55,0.85);
-        }
+body.dark form {
+    background: rgba(31,41,55,0.85);
+}
 
-        h2 {
-            font-size: 28px;
-            margin-bottom: 30px;
-            color: #0284c7;
-        }
+/* =====================
+   TITRE
+===================== */
+h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+    font-weight:700;
+    color: #0284c7;
+}
 
-        body.dark h2 {
-            color: #60a5fa;
-        }
+body.dark h2 {
+    color: #60a5fa;
+}
 
-        /* =====================
-           INPUTS
-        ====================== */
-        input {
-            width: 100%;
-            padding: 14px;
-            margin-bottom: 20px;
-            border-radius: 12px;
-            border: 1px solid #cbd5e1;
-            font-size: 16px;
-            transition: all 0.3s ease;
-        }
+/* =====================
+   LABELS
+===================== */
+label {
+    display:block;
+    text-align:left;
+    font-weight:600;
+    margin-bottom:6px;
+    color:#1e293b;
+}
 
-        input:focus {
-            outline: none;
-            border-color: #0284c7;
-            box-shadow: 0 0 10px rgba(2,132,199,0.4);
-        }
+body.dark label {
+    color:#f8fafc;
+}
 
-        body.dark input {
-            background: rgba(255,255,255,0.1);
-            color: #f8fafc;
-            border-color: #475569;
-        }
+/* =====================
+   INPUTS & SELECTS & TEXTAREAS
+===================== */
+input, select, textarea {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 20px;
+    border-radius: 14px;
+    border: 1px solid #cbd5e1;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    font-family:'Segoe UI','Roboto',sans-serif;
+}
 
-        /* =====================
-           BOUTON
-        ====================== */
-        button {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 12px;
-            background: #1178f5;
-            color: white;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #0284c7;
+    box-shadow: 0 0 12px rgba(2,132,199,0.5);
+}
 
-        button:hover {
-            transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-        }
+body.dark input, body.dark select, body.dark textarea {
+    background: rgba(255,255,255,0.1);
+    color: #f8fafc;
+    border-color: #475569;
+}
 
-        /* =====================
-           MESSAGE ERREUR
-        ====================== */
-        .error-message {
-            margin-top: 15px;
-            color: #dc2626;
-            font-weight: 600;
-        }
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
 
-        body.dark .error-message {
-            color: #f87171;
-        }
+/* =====================
+   BOUTON PREMIUM
+===================== */
+button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg,#3b82f6,#06b6d4);
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.3s ease;
+}
 
-        /* =====================
-           ANIMATION
-        ====================== */
-        @keyframes slideUp {
-            from { opacity:0; transform: translateY(60px); }
-            to { opacity:1; transform: translateY(0); }
-        }
+button::before {
+    content:'';
+    position:absolute;
+    top:0; left:-100%;
+    width:100%; height:100%;
+    background: rgba(255,255,255,0.2);
+    transform: skewX(-20deg);
+    transition: all 0.5s;
+}
 
-        /* =====================
-           RESPONSIVE
-        ====================== */
-        @media(max-width:480px){
-            form { padding:30px 20px; }
-            h2 { font-size:24px; }
-        }
-    </style>
+button:hover::before {
+    left:100%;
+}
+
+button:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+/* =====================
+   MESSAGE ERREUR
+===================== */
+.error-message {
+    margin-top: 18px;
+    color: #dc2626;
+    font-weight: 600;
+    font-size: 15px;
+    animation: fadeIn 0.5s ease;
+}
+
+body.dark .error-message {
+    color: #f87171;
+}
+
+/* =====================
+   ANIMATIONS
+===================== */
+@keyframes slideUp {
+    from { opacity:0; transform: translateY(80px); }
+    to { opacity:1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity:0; }
+    to { opacity:1; }
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media(max-width:480px){
+    form { padding:35px 25px; }
+    h2 { font-size:26px; }
+    input, select, textarea { padding:14px; font-size:15px; }
+    button { padding:14px; font-size:16px; }
+}
+</style>
 </head>
 <body>
 
-<h2>🩺 Nouvelle consultation</h2>
-
 <form method="POST" action="/CLINOVA/controllers/consultationController.php">
+    <h2>🩺 Nouvelle consultation</h2>
 
-    <label>Patient (via rendez-vous)</label><br>
+    <label>Patient (via rendez-vous)</label>
     <select name="rendez_vous_id" required <?= $rendezVousIdAuto ? 'readonly disabled' : '' ?>>
         <option value="">-- Sélectionner --</option>
         <?php foreach ($rendezVous as $r): ?>
@@ -188,25 +239,19 @@ $rendezVous = $stmt->fetchAll(PDO::FETCH_ASSOC);
     </select>
 
     <?php if ($rendezVousIdAuto): ?>
-        <!-- pour envoyer la valeur même si select disabled -->
         <input type="hidden" name="rendez_vous_id" value="<?= $rendezVousIdAuto ?>">
     <?php endif; ?>
 
-    <br><br>
+    <label>Symptômes</label>
+    <textarea name="symptomes" required></textarea>
 
-    <label>Symptômes</label><br>
-    <textarea name="symptomes" required></textarea><br><br>
+    <label>Diagnostic</label>
+    <textarea name="diagnostic" required></textarea>
 
-    <label>Diagnostic</label><br>
-    <textarea name="diagnostic" required></textarea><br><br>
+    <label>Traitement</label>
+    <textarea name="traitement" required></textarea>
 
-    <label>Traitement</label><br>
-    <textarea name="traitement" required></textarea><br><br>
-
-    <button type="submit" name="add_consultation">
-        Enregistrer la consultation
-    </button>
-
+    <button type="submit" name="add_consultation">Enregistrer la consultation</button>
 </form>
 
 </body>

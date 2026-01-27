@@ -86,6 +86,30 @@ $facture_id = $_GET['facture_id'];
             color: #f8fafc;
             border-color: #475569;
         }
+        /* =====================
+           SELECTS
+        ====================== */
+        select {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #0284c7;
+            box-shadow: 0 0 10px rgba(2,132,199,0.4);
+        }
+
+        body.dark select {
+            background: rgba(255,255,255,0.1);
+            color: #f8fafc;
+            border-color: #475569;
+        }
 
         /* =====================
            BOUTON
@@ -141,10 +165,9 @@ $facture_id = $_GET['facture_id'];
     </style>
     </head>
     <body>
-        <h2>Paiement</h2>
 
         <form method="POST" action="../../controllers/paiementController.php">
-
+            <h2>Paiement</h2>
             <input type="hidden" name="facture_id" value="<?= $facture_id ?>">
 
             <label>Montant payé</label><br>

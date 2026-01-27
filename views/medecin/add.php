@@ -81,6 +81,30 @@
             color: #f8fafc;
             border-color: #475569;
         }
+        /* =====================
+           SELECTS
+        ====================== */
+        select {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #0284c7;
+            box-shadow: 0 0 10px rgba(2,132,199,0.4);
+        }
+
+        body.dark select {
+            background: rgba(255,255,255,0.1);
+            color: #f8fafc;
+            border-color: #475569;
+        }
 
         /* =====================
            BOUTON
@@ -136,10 +160,9 @@
     </style>
     </head>
     <body>
-        <h2>Ajouter Médecin</h2>
 
         <form method="POST" action="../../controllers/medecinController.php">
-
+            <h2>Ajouter Médecin</h2>
             <input type="text" name="nom" placeholder="Nom" required>
             <input type="text" name="prenom" placeholder="Prénom" required>
             <input type="text" name="specialite" placeholder="Spécialité" required>

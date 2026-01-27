@@ -1,6 +1,6 @@
 <?php
 require_once '../../classes/Paiement.php';
-require_once '../partials/header.php';
+require_once '../partials/header2.php';
 $paiement = new Paiement();
 $paiements = $paiement->getAll();
 ?>
